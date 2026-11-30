@@ -1,10 +1,11 @@
-use criterion::{BenchmarkId, Criterion, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use rand::rngs::StdRng;
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use simplehash::fnv::Fnv1aHasher64;
 use simplehash::murmur::MurmurHasher64;
 use std::collections::HashMap;
 use std::hash::{BuildHasher, BuildHasherDefault};
+use std::hint::black_box;
 use std::time::Instant;
 
 // BuildHasher for MurmurHash3 64-bit
@@ -29,7 +30,7 @@ fn generate_random_strings(count: usize, length: usize, seed: u64) -> Vec<String
     (0..count)
         .map(|_| {
             (0..length)
-                .map(|_| charset[rng.gen_range(0..charset.len())])
+                .map(|_| charset[rng.random_range(0..charset.len())])
                 .collect()
         })
         .collect()
@@ -132,7 +133,7 @@ fn bench_hashmap_key_lengths(c: &mut Criterion) {
             // Randomly select 1000 keys for lookup
             let mut rng = StdRng::seed_from_u64(seed + 1);
             let lookup_indices: Vec<usize> =
-                (0..1000).map(|_| rng.gen_range(0..num_keys)).collect();
+                (0..1000).map(|_| rng.random_range(0..num_keys)).collect();
             let lookup_keys: Vec<&String> = lookup_indices.iter().map(|&i| &keys[i]).collect();
 
             b.iter(|| {
@@ -154,7 +155,7 @@ fn bench_hashmap_key_lengths(c: &mut Criterion) {
             // Randomly select 1000 keys for lookup
             let mut rng = StdRng::seed_from_u64(seed + 1);
             let lookup_indices: Vec<usize> =
-                (0..1000).map(|_| rng.gen_range(0..num_keys)).collect();
+                (0..1000).map(|_| rng.random_range(0..num_keys)).collect();
             let lookup_keys: Vec<&String> = lookup_indices.iter().map(|&i| &keys[i]).collect();
 
             b.iter(|| {
@@ -178,7 +179,7 @@ fn bench_hashmap_key_lengths(c: &mut Criterion) {
                 // Randomly select 1000 keys for lookup
                 let mut rng = StdRng::seed_from_u64(seed + 1);
                 let lookup_indices: Vec<usize> =
-                    (0..1000).map(|_| rng.gen_range(0..num_keys)).collect();
+                    (0..1000).map(|_| rng.random_range(0..num_keys)).collect();
                 let lookup_keys: Vec<&String> = lookup_indices.iter().map(|&i| &keys[i]).collect();
 
                 b.iter(|| {

@@ -1,4 +1,4 @@
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use simplehash::farm::{
     farm_fingerprint64, farm_hash64, farm_hash64_with_seed, farm_hash64_with_seeds,
 };
@@ -71,8 +71,8 @@ fn test_unaligned() {
 fn test_random_data() {
     let mut rng = rand::rngs::StdRng::seed_from_u64(42);
     for _ in 0..500 {
-        let len = rng.gen_range(0..5000);
-        let data: Vec<u8> = (0..len).map(|_| rng.r#gen()).collect();
+        let len = rng.random_range(0..5000);
+        let data: Vec<u8> = (0..len).map(|_| rng.random()).collect();
         check(&data);
     }
 }
