@@ -1,8 +1,9 @@
-use criterion::{BenchmarkId, Criterion, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use simplehash::fnv::Fnv1aHasher64;
 use simplehash::murmur::MurmurHasher64;
 use std::collections::HashMap;
 use std::hash::{BuildHasher, BuildHasherDefault};
+use std::hint::black_box;
 use std::time::Instant;
 
 // BuildHasher for MurmurHash3 64-bit

@@ -1,5 +1,6 @@
-use criterion::{BenchmarkId, Criterion, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use simplehash::{murmurhash3_32, murmurhash3_128};
+use std::hint::black_box;
 
 // Benchmark MurmurHash3 with various input sizes
 fn bench_murmur_sizes(c: &mut Criterion) {

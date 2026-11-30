@@ -1,7 +1,8 @@
-use criterion::{BenchmarkId, Criterion, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use rand::rngs::StdRng;
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use simplehash::{city_hash64, fnv1a_64, murmurhash3_64};
+use std::hint::black_box;
 
 fn bench_city_hash(c: &mut Criterion) {
     let mut group = c.benchmark_group("city_hash_comparison");
@@ -13,13 +14,13 @@ fn bench_city_hash(c: &mut Criterion) {
 
     for size in &sizes {
         // Create random data
-        let data: Vec<u8> = (0..*size).map(|_| rng.r#gen::<u8>()).collect();
+        let data: Vec<u8> = (0..*size).map(|_| rng.random::<u8>()).collect();
 
         // Create string-like data (mostly ASCII)
         let string_data: Vec<u8> = (0..*size)
             .map(|_| {
                 // Printable ASCII
-                rng.gen_range(32..127) as u8
+                rng.random_range(32..127) as u8
             })
             .collect();
 
@@ -85,7 +86,7 @@ fn bench_city_hasher(c: &mut Criterion) {
         let string_data: Vec<u8> = (0..*size)
             .map(|_| {
                 // Printable ASCII
-                rng.gen_range(32..127) as u8
+                rng.random_range(32..127) as u8
             })
             .collect();
 

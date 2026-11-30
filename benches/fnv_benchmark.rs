@@ -1,5 +1,6 @@
-use criterion::{BenchmarkId, Criterion, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use simplehash::{fnv1_32, fnv1_64, fnv1a_32, fnv1a_64};
+use std::hint::black_box;
 
 fn bench_fnv_functions(c: &mut Criterion) {
     // Create a group for FNV benchmarks

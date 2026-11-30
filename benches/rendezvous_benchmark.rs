@@ -1,9 +1,10 @@
-use criterion::{BenchmarkId, Criterion, black_box, criterion_group, criterion_main};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use simplehash::fnv::Fnv1aHasher64;
 use simplehash::murmur::MurmurHasher64;
 use simplehash::rendezvous::RendezvousHasher;
 use std::collections::hash_map::RandomState;
 use std::hash::BuildHasherDefault;
+use std::hint::black_box;
 
 fn benchmark_rendezvous_select(c: &mut Criterion) {
     let mut group = c.benchmark_group("rendezvous_select");
