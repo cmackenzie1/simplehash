@@ -26,13 +26,13 @@ fn main() {
         .allowlist_function("CityHash64WithSeed")
         .allowlist_function("CityHash64WithSeeds")
         .allowlist_function("CityHash32")
-        // These options are needed for bindgen 0.71
+        // These options are needed for bindgen 0.73
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .generate_comments(false)
         .layout_tests(false)
         // Make sure the extern blocks are correctly generated as unsafe
         .blocklist_item(".*pair") // Avoid std::pair issues
-        // Safety settings for bindgen 0.71
+        // Safety settings for bindgen 0.73
         .merge_extern_blocks(false)
         .default_macro_constant_type(bindgen::MacroTypeVariation::Unsigned)
         // Map C++ types to Rust types
